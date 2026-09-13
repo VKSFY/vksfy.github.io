@@ -1,127 +1,210 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Typewriter from "./Typewriter";
-import ParticleNetwork from "./ParticleNetwork";
+import { useState } from "react";
+
+const FACTS = [
+  "Wrote my first antivirus before I could drive.",
+  "Spent a whole week just learning how Postgres handles MVCC. No project came out of it. Still worth it.",
+  "The game engine has full audio support. I still don't know why I did that.",
+  "Started because a TI-84 calculator had a menu option called Python. Never looked back.",
+  "Ask me about compilers. I dare you.",
+];
 
 export default function Hero() {
+  const [factIndex, setFactIndex] = useState(-1);
+
+  const cycleFact = () => {
+    setFactIndex((i) => (i + 1) % FACTS.length);
+  };
+
+  const showFact = factIndex >= 0;
+
   return (
-    <section
-      id="top"
-      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-10 items-center">
-        {/* Left */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 relative z-10"
-        >
-          <div className="font-mono text-[12px] text-amber-glow/80 mb-6 flex items-center gap-2">
-            <span className="inline-block w-6 h-px bg-amber-glow/60" />
-            <span>~/portfolio</span>
-            <span className="text-muted">— hello, world.</span>
+    <section className="min-h-screen flex items-center pt-16 relative">
+      <div className="wrap w-full grid xl:grid-cols-[1fr_500px] gap-10 items-center">
+        <div>
+          <div className="text-accent text-sm font-medium mb-5">
+            brooklyn / backend
           </div>
-
-          <h1 className="text-7xl sm:text-8xl lg:text-[9.5rem] font-bold tracking-tighter leading-[0.9] gradient-text">
-            Oscar.
+          <h1 className="font-display font-semibold text-[36px] sm:text-[54px] lg:text-[72px] leading-[1.03] tracking-[-0.025em] max-w-[620px]">
+            I learn something, then I build with it.
           </h1>
-
-          <div className="mt-8 text-2xl sm:text-3xl font-mono">
-            <span className="text-muted">$ </span>
-            <Typewriter />
-          </div>
-
-          <p className="mt-8 max-w-md text-bone/75 text-lg leading-relaxed text-balance">
-            I learn something. Then I build with it.
+          <p className="mt-6 text-lg text-text-muted max-w-[480px]">
+            Self-taught since a TI-84 calculator told me it could run Python,
+            back in 6th grade math class. Five years later, still mostly Python
+            and TypeScript, still more interested in what&apos;s happening
+            underneath the UI than the UI itself.
           </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex gap-4">
+            <a
+              href="#work"
+              className="px-[22px] py-3 rounded-[3px] text-sm font-medium transition-colors bg-accent text-[#0d0f13] hover:bg-accent-hover"
+            >
+              see the work
+            </a>
             <a
               href="https://github.com/VKSFY"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-md bg-amber-glow text-ink-950 font-mono text-sm font-semibold hover:bg-amber-soft transition-colors"
+              className="px-[22px] py-3 rounded-[3px] text-sm font-medium transition-colors border border-line text-text hover:border-text-dim"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.59.23 2.76.11 3.05.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.41.36.78 1.05.78 2.13v3.16c0 .31.21.66.8.55C20.21 21.39 23.5 17.07 23.5 12 23.5 5.73 18.27.5 12 .5Z" />
-              </svg>
               github
-              <span className="opacity-60 transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
-            </a>
-
-            <a
-              href="#about"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-bone/15 hover:border-amber-glow/50 text-bone/80 hover:text-bone font-mono text-sm transition-colors"
-            >
-              about me
             </a>
           </div>
+          <div className="mt-16 flex flex-wrap gap-12">
+            <div>
+              <div className="font-display font-semibold text-4xl leading-none">
+                <span className="text-accent">6</span> shipped
+              </div>
+              <div className="mt-1.5 text-[16px] text-text-muted">
+                open-source projects
+              </div>
+            </div>
+            <div>
+              <div className="font-display font-semibold text-4xl leading-none">
+                <span className="text-accent">451</span> tests
+              </div>
+              <div className="mt-1.5 text-[16px] text-text-muted">
+                in keel alone
+              </div>
+            </div>
+            <div>
+              <div className="font-display font-semibold text-4xl leading-none">
+                <span className="text-accent">5</span> years
+              </div>
+              <div className="mt-1.5 text-[16px] text-text-muted">
+                self-taught, no bootcamp
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <motion.a
-            href="#about"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.4, duration: 0.8 }}
-            className="hidden md:flex absolute -bottom-12 left-0 items-center gap-3 text-muted hover:text-amber-glow transition-colors group"
-            aria-label="Scroll down"
+        <div className="hidden xl:block relative h-[540px]">
+          <div className="absolute inset-0 opacity-90">
+            <svg
+              viewBox="0 0 420 460"
+              fill="none"
+              preserveAspectRatio="xMidYMid meet"
+              className="w-full h-full"
+            >
+              <line
+                x1="210"
+                y1="230"
+                x2="330"
+                y2="90"
+                className="stroke-line [stroke-width:1.2] [stroke-dasharray:4_8] animate-dash-flow"
+              />
+              <line
+                x1="210"
+                y1="230"
+                x2="370"
+                y2="230"
+                className="stroke-line [stroke-width:1.2] [stroke-dasharray:4_8] animate-dash-flow"
+              />
+              <line
+                x1="210"
+                y1="230"
+                x2="330"
+                y2="370"
+                className="stroke-line [stroke-width:1.2] [stroke-dasharray:4_8] animate-dash-flow"
+              />
+              <line
+                x1="210"
+                y1="230"
+                x2="110"
+                y2="370"
+                className="stroke-line [stroke-width:1.2] [stroke-dasharray:4_8] animate-dash-flow"
+              />
+              <line
+                x1="210"
+                y1="230"
+                x2="70"
+                y2="110"
+                className="stroke-line [stroke-width:1.2] [stroke-dasharray:4_8] animate-dash-flow"
+              />
+
+              <line x1="330" y1="90" x2="370" y2="45" className="stroke-line [stroke-width:1.2]" />
+              <line x1="370" y1="230" x2="405" y2="290" className="stroke-line [stroke-width:1.2]" />
+              <line x1="330" y1="370" x2="365" y2="415" className="stroke-line [stroke-width:1.2]" />
+              <line x1="110" y1="370" x2="60" y2="412" className="stroke-line [stroke-width:1.2]" />
+              <line x1="70" y1="110" x2="25" y2="62" className="stroke-line [stroke-width:1.2]" />
+
+              <circle
+                cx="210"
+                cy="230"
+                r="24"
+                onClick={cycleFact}
+                className="fill-accent-faint stroke-accent [stroke-width:1.2] cursor-pointer transition-[filter] hover:brightness-125"
+                style={{ pointerEvents: "auto" }}
+              >
+                <title>Click for a fact</title>
+              </circle>
+
+              <circle cx="330" cy="90" r="11" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>netfault — Rust TCP fault-injection proxy</title>
+              </circle>
+              <circle cx="370" cy="230" r="11" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>keel — Python game engine, 451 tests</title>
+              </circle>
+              <circle cx="330" cy="370" r="11" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>vigil — ML antivirus, 97.5% detection</title>
+              </circle>
+              <circle cx="110" cy="370" r="11" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>venvsnap — venv lockfile tool</title>
+              </circle>
+              <circle cx="70" cy="110" r="11" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>recon-engine — multi-source data reconciler</title>
+              </circle>
+
+              <circle cx="370" cy="45" r="5" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>Rust + tokio</title>
+              </circle>
+              <circle cx="405" cy="290" r="5" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>Archetype ECS</title>
+              </circle>
+              <circle cx="365" cy="415" r="5" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>LightGBM classifier</title>
+              </circle>
+              <circle cx="60" cy="412" r="5" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>click CLI</title>
+              </circle>
+              <circle cx="25" cy="62" r="5" className="fill-bg-raised stroke-text-dim [stroke-width:1.2] transition-colors hover:fill-accent-faint hover:stroke-accent">
+                <title>hand-rolled OOXML</title>
+              </circle>
+
+              <text x="330" y="75" textAnchor="middle" className="fill-text-muted font-sans text-[11px]">
+                netfault
+              </text>
+              <text x="370" y="215" textAnchor="middle" className="fill-text-muted font-sans text-[11px]">
+                keel
+              </text>
+              <text x="330" y="395" textAnchor="middle" className="fill-text-muted font-sans text-[11px]">
+                vigil
+              </text>
+              <text x="110" y="395" textAnchor="middle" className="fill-text-muted font-sans text-[11px]">
+                venvsnap
+              </text>
+              <text x="70" y="95" textAnchor="middle" className="fill-text-muted font-sans text-[11px]">
+                recon-engine
+              </text>
+              <text
+                x="210"
+                y="266"
+                textAnchor="middle"
+                className="fill-text-muted font-sans text-[11px]"
+                style={{ opacity: showFact ? 0 : 0.55 }}
+              >
+                click me
+              </text>
+            </svg>
+          </div>
+          <div
+            className={`absolute z-[2] left-1/2 bottom-1.5 w-[92%] max-w-[260px] text-[13.5px] text-text-muted bg-bg-raised border border-line rounded-md px-3.5 py-3 text-center pointer-events-none transition-[opacity,transform] duration-[250ms] ${
+              showFact
+                ? "opacity-100 -translate-x-1/2 translate-y-0"
+                : "opacity-0 -translate-x-1/2 translate-y-1.5"
+            }`}
           >
-            <span className="font-mono text-[11px] tracking-widest uppercase">
-              scroll
-            </span>
-            <span className="block w-12 h-px bg-current" />
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-              className="block"
-            >
-              ↓
-            </motion.span>
-          </motion.a>
-        </motion.div>
-
-        {/* Right - particle network */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="lg:col-span-5 relative h-[420px] lg:h-[520px]"
-        >
-          <div className="absolute inset-0 rounded-2xl glass overflow-hidden">
-            <ParticleNetwork />
-            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink-900/60 via-transparent to-transparent" />
-            <div className="absolute top-4 left-4 font-mono text-[11px] text-muted flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-glow animate-pulse" />
-              <span>graph.live</span>
-            </div>
-            <div className="absolute bottom-4 right-4 font-mono text-[11px] text-muted">
-              nodes:&nbsp;<span className="text-amber-glow">active</span>
-            </div>
+            {showFact ? FACTS[factIndex] : ""}
           </div>
-          <div className="absolute -inset-4 rounded-2xl bg-amber-glow/[0.04] blur-2xl -z-10" />
-        </motion.div>
-      </div>
-
-      {/* Footer ticker */}
-      <div className="absolute bottom-0 left-0 right-0 border-t border-bone/5 bg-ink-950/40 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted">
-          <span>brooklyn, ny</span>
-          <span className="hidden sm:inline">
-            currently:&nbsp;
-            <span className="text-amber-glow">between builds →</span>
-          </span>
-          <span>
-            v.0<span className="text-amber-glow">4</span>.years
-          </span>
         </div>
       </div>
     </section>

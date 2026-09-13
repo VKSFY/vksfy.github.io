@@ -1,27 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "hey, i'm oscar",
+  title: "oscar — brooklyn / backend",
   description:
-    "brooklyn-based, self-taught, mostly into backend. python and typescript. come look around.",
+    "Self-taught since a TI-84 calculator told me it could run Python. Five years later, still mostly Python and TypeScript, still more interested in what's happening underneath the UI than the UI itself.",
   openGraph: {
-    title: "hey, i'm oscar",
+    title: "oscar — brooklyn / backend",
     description:
-      "brooklyn-based, self-taught, mostly into backend. python and typescript.",
+      "Self-taught, backend-leaning. Python, TypeScript, and whatever's happening underneath the UI.",
     type: "website",
   },
 };
@@ -32,11 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="font-sans antialiased noise relative">
-        <div className="fixed inset-0 grid-bg pointer-events-none opacity-50 z-0" />
-        <div className="relative z-10">{children}</div>
-      </body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
