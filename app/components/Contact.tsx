@@ -3,12 +3,12 @@
 import { useState } from "react";
 
 export default function Contact() {
-  const [discordLabel, setDiscordLabel] = useState("discord: 86yx");
+  const [discordLabel, setDiscordLabel] = useState("discord: 6lyra");
 
   const copyDiscord = async (e: React.MouseEvent) => {
     e.preventDefault();
     try {
-      await navigator.clipboard.writeText("86yx");
+      await navigator.clipboard.writeText("6lyra");
       setDiscordLabel("copied");
     } catch {
       /* ignore */
