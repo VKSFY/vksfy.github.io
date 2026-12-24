@@ -1,0 +1,54 @@
+[
+ {
+  "id": "O4",
+  "alg": "M2 U M U M' U2 M' U' M'"
+ },
+ {
+  "id": "O21",
+  "alg": "M U M' U2 M' U2 M"
+ },
+ {
+  "id": "A6",
+  "alg": "M U' M U' M' U' M'"
+ },
+ {
+  "id": "A23",
+  "alg": "M U M' U2 M' U M2 U' M'"
+ },
+ {
+  "id": "A40",
+  "alg": "M' U2 M2 U M'"
+ },
+ {
+  "id": "A57",
+  "alg": "M2 U2 M' U M U M' U2 M'"
+ },
+ {
+  "id": "S10",
+  "alg": "M U M U2 M' U M'"
+ },
+ {
+  "id": "S27",
+  "alg": "M U M U2 M U M"
+ },
+ {
+  "id": "S44",
+  "alg": "M' U M' U2 M U M' U' M2"
+ },
+ {
+  "id": "S61",
+  "alg": "M' U2 M U M' U M' U2 M' U M'"
+ },
+ {
+  "id": "S78",
+  "alg": "M2 U M U M"
+ },
+ {
+  "id": "S95",
+  "alg": "M U M U' M' U2 M'"
+ },
+ {
+  "id": "S112",
+  "alg": "M' U M U' M2 U' M' U' M'"
+ }
+]

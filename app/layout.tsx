@@ -1,51 +1,25 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource/jersey-10/latin-400.css";
+import "@fontsource/permanent-marker/latin-400.css";
+import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+const description =
+  "Self-taught backend developer in Brooklyn. It started on a calculator, so here's one that runs a demo of everything I've built.";
 
 export const metadata: Metadata = {
-  title: "oscar — brooklyn / backend",
-  description:
-    "Self-taught since a TI-84 calculator told me it could run Python. Five years later, still mostly Python and TypeScript, still more interested in what's happening underneath the UI than the UI itself.",
-  openGraph: {
-    title: "oscar — brooklyn / backend",
-    description:
-      "Self-taught, backend-leaning. Python, TypeScript, and whatever's happening underneath the UI.",
-    type: "website",
-  },
+  metadataBase: new URL("https://oscar.is-a.dev"),
+  title: "Oscar, backend developer in Brooklyn",
+  description,
+  openGraph: { title: "Oscar, backend developer in Brooklyn", description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#bac8a4" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-sans">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
