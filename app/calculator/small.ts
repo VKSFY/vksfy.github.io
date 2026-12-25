@@ -96,21 +96,31 @@ const OCR: Record<string, string> = { O: "0", o: "0", I: "1", l: "1", "|": "1", 
 const ocr = (s: string) => s.replace(/[OoIl|SB]/g, (c) => OCR[c]);
 
 export function toFloat(value: string): number | null {
-  let raw = value.trim().replace(/\s/g, "").replace(/usd|eur|gbp|cad|aud|inr|jpy/gi, "").replace(/[$€£]/g, "");
-  raw = ocr(raw);
-  if (raw.includes(",") && raw.includes(".")) raw = raw.replace(/,/g, "");
-  else if (raw.split(",").length === 2) {
+  let raw = ocr(value.replace(/\s/g, "").replace(/usd|eur|gbp|cad|aud|inr|jpy/gi, "")).replace(/[^0-9.,\-]/g, "");
+  const commas = raw.split(",").length - 1;
+  const dots = raw.split(".").length - 1;
+  if (commas && dots) {
+    // Whichever separator comes last is the decimal point.
+    const european = raw.lastIndexOf(",") > raw.lastIndexOf(".");
+    if ((european ? commas : dots) > 1) return null;
+    raw = european ? raw.replace(/\./g, "").replace(",", ".") : raw.replace(/,/g, "");
+  } else if (commas === 1) {
     const [l, r] = raw.split(",");
-    raw = r.length === 1 || r.length === 2 ? `${l}.${r}` : l + r;
-  } else raw = raw.replace(/,/g, "");
-  raw = raw.replace(/[^0-9.\-]/g, "");
-  return raw === "" || isNaN(+raw) ? null : +raw;
+    raw = r.length === 3 && !["", "0"].includes(l.replace("-", "")) ? l + r : `${l}.${r}`;
+  } else if (commas) {
+    raw = raw.replace(/,/g, "");
+  } else if (dots > 1) {
+    if (!/^-?\d{1,3}(\.\d{3})+$/.test(raw)) return null;
+    raw = raw.replace(/\./g, "");
+  }
+  return /\d/.test(raw) && !isNaN(+raw) ? +raw : null;
 }
 
-const SAMPLES = [
+const SAMPLES: { from: string; raw: string; kind: "money" | "phone"; why?: [string, string] }[] = [
   { from: "finance.xlsx", raw: "$1,25O.0O", kind: "money" },
   { from: "invoice.pdf", raw: "55O-l23-4S67", kind: "phone" },
-  { from: "crm.csv", raw: "1,234", kind: "money" },
+  { from: "crm.csv", raw: "1,234", kind: "money", why: ["3 digits after the comma,", "so it's a thousands mark"] },
+  { from: "berlin.csv", raw: "1.234,56 EUR", kind: "money", why: ["the last mark is always", "the decimal point"] },
   { from: "api.json", raw: "89,9O EUR", kind: "money" },
   { from: "scan.pdf", raw: "l (7I8) 555-OlBB", kind: "phone" },
 ];
@@ -129,7 +139,7 @@ export function recon(host: Host): Program {
       t += host.reducedMotion ? 9 : dt;
     },
     draw(s) {
-      const { from, raw, kind } = SAMPLES[i];
+      const { from, raw, kind, why } = SAMPLES[i];
       s.title("reconcile", `${i + 1}/${SAMPLES.length}`);
       s.text(`${from} says`, 3, 16);
       const scale = raw.length > 13 ? 1 : 2;
@@ -143,9 +153,9 @@ export function recon(host: Host): Program {
       });
       if (t > 1.5) {
         const fixes = Array.from(bare).filter((c) => c in OCR);
-        s.text(fixes.length ? "letters that are digits:" : "3 digits after the comma,", 3, 51);
+        s.text(why ? why[0] : "letters that are digits:", 3, 51);
         s.text(
-          fixes.length ? Array.from(new Set(fixes)).map((c) => `${c}=${OCR[c]}`).join("  ") : "so it's a thousands mark",
+          why ? why[1] : Array.from(new Set(fixes)).map((c) => `${c}=${OCR[c]}`).join("  "),
           3, 61
         );
       }

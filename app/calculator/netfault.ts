@@ -46,7 +46,7 @@ const FIELDS = [
 ] as const;
 
 export function netfault(): Program {
-  const cfg = { latency: 10, drop: 10, corrupt: 40, bits: 4, seed: 84 };
+  const cfg = { latency: 10, drop: 10, corrupt: 40, bits: 4, seed: 256 };
   let row = 0;
   let run = 0;
   let stat = { sent: 0, total: 0, dropped: 0, corrupted: 0 };

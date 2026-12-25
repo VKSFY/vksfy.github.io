@@ -110,6 +110,16 @@ export default function Calculator() {
       if (id) open(id as ProgramId);
     };
     document.addEventListener("click", onRun);
+    // Number keys and Enter work without clicking the calculator first. Arrows
+    // don't, because those scroll the page.
+    const onKey = (e: KeyboardEvent) => {
+      if (document.activeElement !== document.body || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (!/^[0-9]$/.test(e.key) && e.key !== "Enter") return;
+      const k = e.key === "Enter" ? "enter" : e.key;
+      press(k);
+      release(k);
+    };
+    document.addEventListener("keydown", onKey);
     const up = () => held.current.clear();
     addEventListener("pointerup", up);
     addEventListener("blur", up);
@@ -118,12 +128,13 @@ export default function Calculator() {
       cancelAnimationFrame(raf);
       watcher.disconnect();
       document.removeEventListener("click", onRun);
+      document.removeEventListener("keydown", onKey);
       removeEventListener("pointerup", up);
       removeEventListener("blur", up);
       program.current?.stop?.();
       current.current = null;
     };
-  }, [open, run]);
+  }, [open, press, release, run]);
 
   const button = (k: string, label: string, cls: string, aria?: string) => (
     <button
@@ -132,6 +143,11 @@ export default function Calculator() {
       className={`key ${cls}`}
       aria-label={aria}
       onPointerDown={() => press(k)}
+      // Give focus to the screen, so real keys work after the first click
+      onMouseDown={(e) => {
+        e.preventDefault();
+        canvas.current?.focus({ preventScroll: true });
+      }}
       onPointerLeave={() => release(k)}
       // detail is 0 when the click came from a keyboard or a screen reader
       onClick={(e) => e.detail === 0 && (press(k), release(k))}

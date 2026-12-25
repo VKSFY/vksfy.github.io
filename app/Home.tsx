@@ -36,6 +36,7 @@ export default function Home() {
               I&apos;m Oscar, a backend developer in Brooklyn. This calculator works. Pick a program, or
               just scroll and it&apos;ll keep up.
             </p>
+            <p className="demo">Press 1, then Enter, to break this page.</p>
           </section>
 
           {PROJECTS.map((p) => (
